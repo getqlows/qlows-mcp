@@ -1,0 +1,48 @@
+name: Release
+
+# Publishes to npm, then to the MCP Registry, when a v* tag is pushed.
+#
+# Prerequisites (one-time):
+#   - Repo secret NPM_TOKEN: an npm automation token with publish rights.
+#   - The version in package.json + server.json matches the tag.
+#   - The MCP Registry publish step authenticates via GitHub OIDC, which
+#     proves ownership of the io.github.rowwes33/* namespace — no secret
+#     needed for that step.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write # required for MCP Registry GitHub OIDC auth
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm run build
+
+      # 1. Publish the npm package (must be live before registry submission).
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # 2. Publish to the MCP Registry.
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_amd64.tar.gz" \
+            | tar -xz mcp-publisher
+      - name: Authenticate (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish to MCP Registry
+        run: ./mcp-publisher publish

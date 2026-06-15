@@ -1,0 +1,12 @@
+{
+  "//": "Copy the `qlows` entry into ~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%/Claude/claude_desktop_config.json (Windows), then restart Claude Desktop. If you ran `qlows-mcp login`, you can delete the `env` block — the token is read from ~/.qlows/config.json.",
+  "mcpServers": {
+    "qlows": {
+      "command": "npx",
+      "args": ["-y", "qlows-mcp"],
+      "env": {
+        "QLOWS_TOKEN": "<YOUR_TOKEN>"
+      }
+    }
+  }
+}
