@@ -128,7 +128,7 @@ function cmdConfig(): void {
         mcpServers: {
           qlows: {
             command: "npx",
-            args: ["-y", "qlows-mcp"],
+            args: ["-y", "@qlows/mcp"],
             env: { QLOWS_TOKEN: "<YOUR_TOKEN>" },
           },
         },

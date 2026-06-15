@@ -6,7 +6,7 @@ name: Release
 #   - Repo secret NPM_TOKEN: an npm automation token with publish rights.
 #   - The version in package.json + server.json matches the tag.
 #   - The MCP Registry publish step authenticates via GitHub OIDC, which
-#     proves ownership of the io.github.rowwes33/* namespace — no secret
+#     proves ownership of the io.github.qlows/* namespace — no secret
 #     needed for that step.
 
 on:

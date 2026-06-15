@@ -19,13 +19,13 @@ write back.
 
 ```bash
 # 1. Connect your account (opens the browser, you paste a token back)
-npx qlows-mcp login
+npx @qlows/mcp login
 
 # 2. Verify it works
-npx qlows-mcp test          # → prints the available tools
+npx @qlows/mcp test          # → prints the available tools
 
 # 3. Print the snippet for your AI client
-npx qlows-mcp config
+npx @qlows/mcp config
 ```
 
 Then add qlows to your client (example: **Claude Desktop**,
@@ -36,7 +36,7 @@ Then add qlows to your client (example: **Claude Desktop**,
   "mcpServers": {
     "qlows": {
       "command": "npx",
-      "args": ["-y", "qlows-mcp"]
+      "args": ["-y", "@qlows/mcp"]
     }
   }
 }
@@ -49,7 +49,7 @@ Restart the client. If you didn't run `login`, pass the token instead:
   "mcpServers": {
     "qlows": {
       "command": "npx",
-      "args": ["-y", "qlows-mcp"],
+      "args": ["-y", "@qlows/mcp"],
       "env": { "QLOWS_TOKEN": "qlw_live_…" }
     }
   }
@@ -143,7 +143,7 @@ Verify end-to-end with the
 [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
 ```bash
-npx @modelcontextprotocol/inspector npx qlows-mcp
+npx @modelcontextprotocol/inspector npx @qlows/mcp
 ```
 
 ---

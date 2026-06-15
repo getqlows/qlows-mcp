@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "io.github.rowwes33/qlows-mcp",
+  "name": "io.github.qlows/qlows-mcp",
   "description": "Bring your live qlows RFP/bid deals and the public tender corpus into any MCP client. Read deal snapshots, compliance items, Q-routing state, intelligence summaries, competitors, and search public tenders.",
   "version": "0.1.0",
   "websiteUrl": "https://qlows.com",
   "repository": {
-    "url": "https://github.com/rowwes33/qlows-mcp",
+    "url": "https://github.com/qlows/qlows-mcp",
     "source": "github"
   },
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "qlows-mcp",
+      "identifier": "@qlows/mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

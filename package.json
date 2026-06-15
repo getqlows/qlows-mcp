@@ -1,16 +1,19 @@
 {
-  "name": "qlows-mcp",
+  "name": "@qlows/mcp",
   "version": "0.1.0",
   "description": "Local MCP connector for qlows — bring your live RFP/bid deals and the public tender corpus into Claude, Cursor, Windsurf, Cline and any MCP client.",
   "license": "MIT",
   "author": "qlows",
-  "homepage": "https://github.com/rowwes33/qlows-mcp#readme",
+  "homepage": "https://github.com/qlows/qlows-mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rowwes33/qlows-mcp.git"
+    "url": "git+https://github.com/qlows/qlows-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/rowwes33/qlows-mcp/issues"
+    "url": "https://github.com/qlows/qlows-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "mcp",
@@ -22,7 +25,7 @@
     "ai"
   ],
   "type": "module",
-  "mcpName": "io.github.rowwes33/qlows-mcp",
+  "mcpName": "io.github.qlows/qlows-mcp",
   "bin": {
     "qlows-mcp": "dist/index.js"
   },
