@@ -33,9 +33,19 @@ jobs:
       - run: npm run build
 
       # 1. Publish the npm package (must be live before registry submission).
-      - run: npm publish --access public
+      #    Idempotent: skips if this version is already on npm, so re-running
+      #    a tag (or tagging a version published manually) doesn't fail the job.
+      - name: Publish to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION already on npm — skipping publish."
+          else
+            npm publish
+          fi
 
       # 2. Publish to the MCP Registry.
       - name: Install mcp-publisher
