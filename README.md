@@ -180,6 +180,10 @@ QLOWS_TOKEN=… QLOWS_BASE_URL=http://localhost:3000 node dist/index.js test
 Publishing is automated on `v*` tags (see `.github/workflows/release.yml`):
 npm publish → MCP Registry publish via GitHub OIDC.
 
+**##Badges**
+
+[![MCP Badge](https://lobehub.com/badge/mcp/getqlows-qlows-mcp)](https://lobehub.com/mcp/getqlows-qlows-mcp)
+
 ## License
 
 MIT
