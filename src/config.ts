@@ -53,13 +53,17 @@ export function writeStored(cfg: StoredConfig): void {
 }
 
 /**
- * Resolve the effective config. Throws a friendly error if no token is found
- * anywhere — the caller (server or CLI) decides how to surface it.
+ * Resolve config WITHOUT throwing. `token` is `null` when none is configured.
+ *
+ * The server uses this so it can boot token-less: an MCP client (or an
+ * automated registry validator like LobeHub) can complete the `initialize`
+ * handshake and see an empty catalog instead of the process crashing. The
+ * user gets a clear "run `qlows-mcp login`" hint the moment they call a tool.
  */
-export function resolveConfig(opts?: {
+export function resolveConfigOptional(opts?: {
   token?: string;
   baseUrl?: string;
-}): QlowsConfig {
+}): { token: string | null; baseUrl: string } {
   const stored = readStored();
   const token = opts?.token ?? process.env.QLOWS_TOKEN ?? stored.token ?? "";
   const baseUrl = normalizeBaseUrl(
@@ -68,7 +72,19 @@ export function resolveConfig(opts?: {
       stored.baseUrl ??
       DEFAULT_BASE_URL,
   );
+  return { token: token || null, baseUrl };
+}
 
+/**
+ * Resolve the effective config. Throws a friendly error if no token is found
+ * anywhere — used by CLI commands (e.g. `test`) that cannot do anything
+ * useful without a token. The server uses `resolveConfigOptional` instead.
+ */
+export function resolveConfig(opts?: {
+  token?: string;
+  baseUrl?: string;
+}): QlowsConfig {
+  const { token, baseUrl } = resolveConfigOptional(opts);
   if (!token) {
     throw new Error(
       "No qlows token found. Run `qlows-mcp login`, or set the QLOWS_TOKEN " +
