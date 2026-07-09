@@ -184,9 +184,9 @@ MCP client (Claude/Cursor)  ⇄  qlows-mcp (stdio, local)  ⇄  https://app.qlow
 ```
 
 The connector is a transparent JSON-RPC proxy. It does not implement tools — it
-forwards `initialize`, `tools/list`, `tools/call`, and `resources/*` to the
-qlows server and relays the responses. The token travels in the request to
-qlows over HTTPS; treat it like a password.
+forwards `initialize`, `tools/list`, `tools/call`, `prompts/*`, and
+`resources/*` to the qlows server and relays the responses. The token travels
+in the request to qlows over HTTPS; treat it like a password.
 
 ---
 

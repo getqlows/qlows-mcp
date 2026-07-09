@@ -27,7 +27,7 @@ interface JsonRpcMessage {
 /** MCP protocol version this connector negotiates in token-less mode. */
 const MCP_PROTOCOL_VERSION = "2025-03-26";
 /** Bump alongside package.json on release (used only in the local handshake). */
-const CONNECTOR_VERSION = "0.1.1";
+const CONNECTOR_VERSION = "1.0.0";
 
 function isRequest(msg: JsonRpcMessage): boolean {
   return msg.id !== undefined && msg.id !== null && typeof msg.method === "string";
