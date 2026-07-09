@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.getqlows/qlows-mcp",
   "description": "Find Tenders in 35 Countries of the WTO-GPA Zone and ground your AI for your RFP responses",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "websiteUrl": "https://qlows.com",
   "repository": {
     "url": "https://github.com/getqlows/qlows-mcp",
@@ -13,7 +13,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@qlows/mcp",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       },

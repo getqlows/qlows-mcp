@@ -1,6 +1,6 @@
 {
   "name": "@qlows/mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Local MCP connector for qlows — bring your live RFP/bid deals and the public tender corpus into Claude, Cursor, Windsurf, Cline and any MCP client.",
   "license": "MIT",
   "author": "qlows",
